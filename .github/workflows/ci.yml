@@ -89,7 +89,8 @@ jobs:
             exit 1
           fi
 
-      - run: go test -race ./...
+      - name: go test -race（含覆蓋率）
+        run: go test -race -count=1 -covermode=atomic -coverprofile=coverage.out ./...
 
       # **覆蓋率：量出來、報出來，不設下限。**
       #
@@ -108,7 +109,6 @@ jobs:
       - name: 覆蓋率
         run: |
           set -euo pipefail
-          go test -count=1 -covermode=atomic -coverprofile=coverage.out ./...
           total=$(go tool cover -func=coverage.out | tail -1 | awk '{print $3}')
           echo "總覆蓋率：${total}"
           {
