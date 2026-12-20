@@ -100,8 +100,8 @@ jobs:
       #
       # 刻意**不設下限**。當天量到的十個 Go 倉庫是 42.5%～81.6%，跨度太大，
       # 一個統一的數字要嘛擋不住任何東西、要嘛讓兩個倉庫從第一天起就紅——
-      # 而一個永遠紅著的檢查等於沒有檢查。下限等使用者看過真實數字再定，
-      # 追蹤在 workspace `todo/CI-覆蓋率-把-CI-做得到的全部跑起來.md`。
+      # 而一個永遠紅著的檢查等於沒有檢查。本階段先持續量測並保留覆蓋率報告，
+      # 下限留待檢視長期趨勢後再訂。
       #
       # **這個數字不含環境相依的那幾層**（要真的資料庫／瀏覽器／服務的那些，
       # 見同倉庫其他 workflow）。它量的是這個 job 裡跑得到的部分，
@@ -132,7 +132,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage
-          path: coverage.out
+          path: go/coverage.out
           retention-days: 30
           if-no-files-found: warn
 
