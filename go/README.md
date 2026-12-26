@@ -11,6 +11,7 @@ go get github.com/hoshivel/hoshi-sdk/go
 | `kit/logging` | 日誌輪替、保留、敏感欄位遮蔽、執行期層級 |
 | `kit/lifecycle` | 啟動、訊號、關機步驟與建置識別 |
 | `identity` | OpenID Connect client |
+| `netpolicy` | 公開目的地與雲端 metadata IP 政策檢查 |
 
 ## `kit/logging`
 
@@ -109,6 +110,21 @@ id, err := client.VerifyIDToken(ctx, tok.IDToken, nonce)
 - discovery 文件的 issuer 必須相符，且所有端點必須與 issuer 同 origin。
 - `VerifyIDToken` 通過前不得使用 claim。
 - 授權只檢查呼叫端自己定義的角色，不把供應者管理角色視為等價。
+
+## `netpolicy`
+
+```go
+addr, err := netip.ParseAddr(host)
+if err != nil {
+    return err
+}
+if err := netpolicy.CheckPublic(addr); err != nil {
+    return err
+}
+```
+
+- 預設 `CheckPublic(addr)` 採嚴格公開網際網路政策：拒絕文件網段、IPv6 過渡前綴（NAT64、6to4、Teredo、IPv4-compatible、IPv4-translated）及內嵌非公開 IPv4 的 ISATAP 位址。
+- 需要允許測試文件網段或已拆解並驗證內嵌 IPv4 的過渡前綴，或對特定私有／loopback 網段設定明示放行清單時，改用 `Evaluate(addr, netpolicy.Options{...})` 或 `Check(addr, opts)`；雲端 metadata 與硬封鎖網段永遠不可由 `AllowedCIDRs` 覆寫。
 
 ## 驗證
 
