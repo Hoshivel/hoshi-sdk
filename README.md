@@ -4,7 +4,7 @@
 
 ```text
 hoshi-sdk/
-├── go/   logging、lifecycle、identity
+├── go/   logging、lifecycle、identity、netpolicy
 └── js/   identity
 ```
 
@@ -22,6 +22,7 @@ npm install @hoshivel/hoshi-sdk
 | [`go/kit/logging`](go/kit/logging) | 日誌輪替、保留、遮蔽與執行期層級 |
 | [`go/kit/lifecycle`](go/kit/lifecycle) | 啟動、訊號、關機步驟與耗時 |
 | [`go/identity`](go/identity) | OIDC discovery、PKCE、token、userinfo、introspection、revocation、RS256 驗簽 |
+| [`go/netpolicy`](go/netpolicy) | 公開目的地與雲端 metadata IP 檢查（含 IPv6 過渡前綴拆解） |
 | [`js/identity`](js/src/identity.js) | JavaScript `OIDCClient` |
 
 identity client 強制從 discovery 取得端點，且只透過驗證 API 回傳 `id_token` claim。
