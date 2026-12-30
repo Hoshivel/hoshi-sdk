@@ -60,8 +60,8 @@ type Options struct {
 	// private or metadata IPv4 wrappers.
 	AllowedCIDRs []netip.Prefix
 
-	// AllowDocumentation excludes RFC 5737 TEST-NET IPv4 ranges and RFC 3849
-	// IPv6 documentation space from NonPublic.
+	// AllowDocumentation excludes RFC 5737 TEST-NET IPv4 ranges and RFC 3849 /
+	// RFC 9637 IPv6 documentation space from NonPublic.
 	AllowDocumentation bool
 
 	// AllowTransitionIPv6 permits well-known NAT64 (64:ff9b::/96), 6to4
@@ -93,16 +93,18 @@ var (
 		"198.51.100.0/24", // RFC 5737 TEST-NET-2
 		"203.0.113.0/24",  // RFC 5737 TEST-NET-3
 		"2001:db8::/32",   // RFC 3849 IPv6 documentation
+		"3fff::/20",       // RFC 9637 IPv6 documentation
 	)
 
 	metadataAddresses = mustAddresses(
-		"169.254.169.254", // AWS, GCP, Azure, Oracle, DigitalOcean, OpenStack IMDS
-		"169.254.170.2",   // AWS ECS task credentials
-		"100.100.100.200", // Alibaba Cloud metadata
-		"168.63.129.16",   // Azure virtual platform IP / WireServer
-		"192.0.0.192",     // Oracle Cloud metadata
-		"fd00:ec2::254",   // AWS IPv6 metadata
-		"fd20:ce::254",    // GCP IPv6 metadata
+		"169.254.169.254",    // AWS, GCP, Azure, Oracle, DigitalOcean, OpenStack IMDS
+		"169.254.170.2",      // AWS ECS task credentials
+		"100.100.100.200",    // Alibaba Cloud metadata
+		"168.63.129.16",      // Azure virtual platform IP / WireServer
+		"192.0.0.192",        // Oracle Cloud metadata
+		"fd00:ec2::254",      // AWS IPv6 metadata
+		"fd00:c1::a9fe:a9fe", // Oracle Cloud IPv6-only VNIC metadata
+		"fd20:ce::254",       // GCP IPv6 metadata
 	)
 
 	prefixGlobalUnicastV6 = netip.MustParsePrefix("2000::/3")
